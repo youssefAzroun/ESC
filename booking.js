@@ -69,10 +69,10 @@ function openBookingPopup(challenge) {
         '<button class="booking-popup-close" type="button" aria-label="Close booking popup">&times;</button>' +
         '<div data-booking-step="1" class="booking-step">' +
           '<h2 class="booking-step-title"></h2>' +
-          '<form class="booking-form booking-form-step1">' +
+          '<form class="booking-form booking-form-step1" novalidate>' +
             '<div class="contact-field">' +
               '<label for="booking-date">What date would you like to come?</label>' +
-              '<input id="booking-date" name="date" type="date" required />' +
+              '<input id="booking-date" name="date" type="date" required aria-describedby="booking-date-error" />' +
             '</div>' +
             '<p class="field-error" id="booking-date-error" hidden></p>' +
             '<button class="btn btn-primary" type="submit">Search available times</button>' +
@@ -122,20 +122,29 @@ function openBookingPopup(challenge) {
     );
 
     // step 1: pick a date and load free times
+    const dateInputEl = bookingPopup.querySelector("#booking-date");
+    dateInputEl.addEventListener("input", function () {
+        clearDateError();
+    });
+
     bookingPopup.querySelector(".booking-form-step1").addEventListener("submit", async function (event) {
         event.preventDefault();
         const dateInput = bookingPopup.querySelector("#booking-date");
-        const dateError = bookingPopup.querySelector("#booking-date-error");
         const date = dateInput.value;
 
         if (!date) {
-            dateError.hidden = false;
-            dateError.textContent = "Please choose a date.";
+            showDateError("Please choose a date.");
+            dateInput.focus();
             return;
         }
 
-        dateError.hidden = true;
-        dateError.textContent = "";
+        if (!isValidBookingDate(date)) {
+            showDateError("Please choose a valid date.");
+            dateInput.focus();
+            return;
+        }
+
+        clearDateError();
 
         const searchButton = event.submitter || bookingPopup.querySelector(".booking-form-step1 button[type='submit']");
         searchButton.disabled = true;
@@ -143,6 +152,12 @@ function openBookingPopup(challenge) {
 
         try {
             const slots = await fetchAvailableTimes(currentBooking.id, date);
+
+            if (!slots.length) {
+                showDateError("No available times for this date. Please choose another date.");
+                return;
+            }
+
             currentBooking.date = date;
             populateTimeSelect(slots, bookingPopup.querySelector("#booking-time"));
             populateParticipantsSelect(
@@ -154,8 +169,7 @@ function openBookingPopup(challenge) {
             setBookingStep(2);
         } catch (error) {
             console.error(error);
-            dateError.hidden = false;
-            dateError.textContent = "Could not load available times. Please try again.";
+            showDateError(error.message || "Could not load available times. Please try again.");
         } finally {
             searchButton.disabled = false;
             searchButton.textContent = "Search available times";
@@ -180,6 +194,7 @@ function openBookingPopup(challenge) {
             challenge: currentBooking.id,
             name: step2Form.elements.name.value.trim(),
             email: step2Form.elements.email.value.trim(),
+            phone: step2Form.elements.phone.value.trim(),
             date: currentBooking.date,
             time: timeSelect.value,
             participants: Number(participantsSelect.value),
@@ -218,11 +233,7 @@ function openBookingPopup(challenge) {
     if (dateInput) {
         dateInput.value = "";
     }
-    const dateError = bookingPopup.querySelector("#booking-date-error");
-    if (dateError) {
-        dateError.hidden = true;
-        dateError.textContent = "";
-    }
+    clearDateError();
     const step2FormReset = bookingPopup.querySelector(".booking-form-step2");
     if (step2FormReset) {
         step2FormReset.reset();
@@ -246,6 +257,43 @@ function updateBookingTitles() {
     });
 }
 
+function showDateError(message) {
+    if (!bookingPopup) return;
+    const dateInput = bookingPopup.querySelector("#booking-date");
+    const dateError = bookingPopup.querySelector("#booking-date-error");
+    if (!dateError) return;
+
+    dateError.hidden = !message;
+    dateError.textContent = message || "";
+    if (dateInput) {
+        dateInput.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+}
+
+function clearDateError() {
+    showDateError("");
+}
+
+// API only accepts dates from today through the next year
+function isValidBookingDate(dateValue) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+        return false;
+    }
+
+    const selected = new Date(dateValue + "T00:00:00");
+    if (Number.isNaN(selected.getTime())) {
+        return false;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const latest = new Date(today);
+    latest.setFullYear(latest.getFullYear() + 1);
+
+    return selected >= today && selected <= latest;
+}
+
 async function fetchAvailableTimes(challengeId, date) {
     const url =
         BOOKING_API +
@@ -255,12 +303,23 @@ async function fetchAvailableTimes(challengeId, date) {
         encodeURIComponent(challengeId);
 
     const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error("Failed to fetch available times");
+    let data = null;
+
+    try {
+        data = await response.json();
+    } catch (parseError) {
+        data = null;
     }
 
-    const data = await response.json();
-    return Array.isArray(data.slots) ? data.slots : [];
+    if (!response.ok) {
+        const apiMessage = data && typeof data.error === "string" ? data.error : "";
+        if (/invalid date/i.test(apiMessage)) {
+            throw new Error("Please choose a valid date.");
+        }
+        throw new Error("Could not load available times. Please try again.");
+    }
+
+    return Array.isArray(data && data.slots) ? data.slots : [];
 }
 
 async function submitBooking(payload) {

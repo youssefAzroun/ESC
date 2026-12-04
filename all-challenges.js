@@ -30,7 +30,8 @@ function displayChallenges(items) {
 }
 
 function matchesSearch(challenge, query) {
-  if (!query) return true;
+  // wait until at least 3 characters before filtering by text
+  if (!query || query.length < 3) return true;
   const title = (challenge.title || "").toLowerCase();
   const description = (challenge.description || "").toLowerCase();
   return title.includes(query) || description.includes(query);

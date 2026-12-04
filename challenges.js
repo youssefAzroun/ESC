@@ -64,11 +64,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     createRatingWidget("minRating", (rating) => {
         minRating = rating;
+
+        if (minRating > maxRating) {
+            maxRating = minRating;
+            updateStars(maxEl, maxRating);
+        }
+
         filterChallenges();
     });
 
     createRatingWidget("maxRating", (rating) => {
         maxRating = rating;
+
+        if (maxRating < minRating) {
+            minRating = maxRating;
+            updateStars(minEl, minRating);
+        }
+        
         filterChallenges();
     });
 

@@ -1,10 +1,11 @@
-// 3.3: Booking step 2, name + e-mail with validation
+// 3.3: Booking step 2, name + e-mail + phone with validation
 
 function createContactFields() {
     const fields = document.createDocumentFragment();
     fields.append(
         createField("booking-name", "name", "Name", "text", "name"),
-        createField("booking-email", "email", "E-mail", "email", "email")
+        createField("booking-email", "email", "E-mail", "email", "email"),
+        createField("booking-phone", "phone", "Phone", "tel", "tel")
     );
     return fields;
 }
@@ -28,27 +29,34 @@ function createField(id, name, labelText, type, autocomplete) {
     return wrapper;
 }
 
-// returns true if both fields are ok, otherwise shows the errors
+// returns true if all fields are ok, otherwise shows the errors
 function validateContactDetails(form) {
     const nameInput = form.elements.name;
     const emailInput = form.elements.email;
+    const phoneInput = form.elements.phone;
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^[+\d][\d\s()-]{5,}$/;
 
     const nameOk = name !== "";
     const emailOk = emailPattern.test(email);
+    const phoneOk = phonePattern.test(phone);
 
     showFieldError(nameInput, nameOk ? "" : "Please write your name.");
     showFieldError(emailInput, emailOk ? "" : "Please write a valid e-mail address.");
+    showFieldError(phoneInput, phoneOk ? "" : "Please write a valid phone number.");
 
     if (!nameOk) {
         nameInput.focus();
     } else if (!emailOk) {
         emailInput.focus();
+    } else if (!phoneOk) {
+        phoneInput.focus();
     }
 
-    return nameOk && emailOk;
+    return nameOk && emailOk && phoneOk;
 }
 
 // error text right under the input, empty message removes it

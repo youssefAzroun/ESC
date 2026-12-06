@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact us – Hacker Escape Rooms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+    <!-- same header setup as about / home -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Hacker Escape Rooms home">
+          <img class="logo" src="assets/logo.png" alt="" width="72" height="40" />
+          <span class="brand-name">Hacker<br class="brand-break" />Escape<br class="brand-break" />Rooms</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#play-online">Play online</a></li>
+            <li><a href="index.html#play-onsite">Play on-site</a></li>
+            <li><a href="about.html">The story</a></li>
+            <li><a href="contact.html" aria-current="page">Contact us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="contact-main">
+      <!-- top banner -->
+      <section class="contact-hero" aria-labelledby="contact-heading">
+        <img
+          class="contact-hero-media"
+          src="assets/play-with-friends.png"
+          alt="Two colleagues collaborating at a computer in an office"
+          width="1600"
+          height="700"
+        />
+        <div class="contact-hero-content container">
+          <p class="contact-eyebrow">Get in touch</p>
+          <h1 id="contact-heading">Contact us</h1>
+          <p class="contact-lead">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Questions
+            about rooms, groups, or bookings — drop us a line.
+          </p>
+        </div>
+      </section>
+
+      <!-- left: fake contact info, right: the form -->
+      <section class="contact-panel" aria-label="Contact details and form">
+        <div class="container contact-layout">
+          <aside class="contact-info">
+            <h2>Visit &amp; reach us</h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+              posuere erat a ante venenatis dapibus posuere velit aliquet.
+            </p>
+
+            <!-- placeholder details for the proposal -->
+            <ul class="contact-details">
+              <li>
+                <span class="contact-detail-label">Address</span>
+                <span>123 Placeholder Street<br />111 22 Demo City</span>
+              </li>
+              <li>
+                <span class="contact-detail-label">Email</span>
+                <a href="mailto:hello@hackerescaperooms.example">hello@hackerescaperooms.example</a>
+              </li>
+              <li>
+                <span class="contact-detail-label">Phone</span>
+                <a href="tel:+46101234567">+46 10 123 45 67</a>
+              </li>
+              <li>
+                <span class="contact-detail-label">Hours</span>
+                <span>Mon–Sun · 10:00–22:00</span>
+              </li>
+            </ul>
+          </aside>
+
+          <div class="contact-form-wrap">
+            <!-- this is what you see first -->
+            <div id="contact-form-panel" class="contact-form-panel">
+              <h2 id="contact-form-heading">Send a message</h2>
+              <p class="contact-form-intro">
+                Maecenas sed diam eget risus varius blandit. Fill in the form and
+                we will get back to you.
+              </p>
+
+              <form id="contact-form" class="contact-page-form" novalidate>
+                <div class="contact-field">
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="contact-field">
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="contact-field">
+                  <label for="contact-phone">Phone number</label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+
+                <div class="contact-field">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary contact-submit">
+                  Contact
+                </button>
+              </form>
+            </div>
+
+            <!-- shown after a successful submit (handled in contact-page.js) -->
+            <div
+              id="contact-thanks"
+              class="contact-thanks"
+              hidden
+              role="status"
+              aria-live="polite"
+            >
+              <div class="contact-thanks-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="64" height="64">
+                  <circle cx="24" cy="24" r="22" fill="#e8f6fa" />
+                  <path
+                    d="M14 24.5 21 31.5 34 17"
+                    fill="none"
+                    stroke="#36769d"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h2 class="contact-thanks-title">Thank you!</h2>
+              <p class="contact-thanks-text">
+                Your message has been sent. We will get back to you as soon as
+                we can.
+              </p>
+              <button type="button" class="btn btn-outline" id="contact-again">
+                Send another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Hacker Escape Rooms home">
+            <img class="logo" src="assets/logo.png" alt="" width="72" height="40" />
+            <span class="brand-name">Hacker Escape Rooms</span>
+          </a>
+          <p>
+            Tech-themed escape rooms you can play online or on-site. Puzzles,
+            teamwork, and just enough panic to make the win feel earned.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Sitemap">
+          <h2>Site map</h2>
+          <ul>
+            <li><a href="about.html">The Story</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#legal">Legal</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav" aria-label="Play options">
+          <h2 class="visually-hidden">Play options</h2>
+          <ul>
+            <li><a href="index.html#play-online">Play online</a></li>
+            <li><a href="index.html#play-onsite">Play on-site</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav" aria-label="Social media" id="legal">
+          <h2>Follow us on</h2>
+          <ul>
+            <li><a href="#" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="#" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#" rel="noopener noreferrer">Twitter</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="contact-page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About us – Hacker Escape Rooms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="about.css" />
+  </head>
+  <body>
+    <!-- same header as the rest of the site -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Hacker Escape Rooms home">
+          <img class="logo" src="assets/logo.png" alt="" width="72" height="40" />
+          <span class="brand-name">Hacker<br class="brand-break" />Escape<br class="brand-break" />Rooms</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#play-online">Play online</a></li>
+            <li><a href="index.html#play-onsite">Play on-site</a></li>
+            <li><a href="about.html" aria-current="page">The story</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="about-main">
+      <!-- big image with the title on top -->
+      <section class="about-hero" aria-labelledby="about-heading">
+        <img
+          class="about-hero-media"
+          src="assets/home-Image.png"
+          alt="Person in a hoodie working at multiple monitors in a dimly lit room"
+          width="1600"
+          height="700"
+        />
+        <div class="about-hero-content container">
+          <p class="about-eyebrow">About us</p>
+          <h1 id="about-heading">About Hacker Escape Rooms</h1>
+          <p class="about-lead">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua — the
+            first spark behind every room we build.
+          </p>
+        </div>
+      </section>
+
+      <!-- short backstory, lorem for now until we get real copy -->
+      <section class="about-intro" aria-labelledby="about-intro-heading">
+        <div class="container about-intro-inner">
+          <h2 id="about-intro-heading">How it started</h2>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+            posuere erat a ante venenatis dapibus posuere velit aliquet. Cras
+            mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum
+            nulla sed consectetur. Vivamus sagittis lacus vel augue laoreet
+            rutrum faucibus dolor auctor.
+          </p>
+          <p>
+            Maecenas sed diam eget risus varius blandit sit amet non magna.
+            Nullam id dolor id nibh ultricies vehicula ut id elit. Donec
+            ullamcorper nulla non metus auctor fringilla. Praesent commodo
+            cursus magna, vel scelerisque nisl consectetur et. Curabitur blandit
+            tempus porttitor.
+          </p>
+        </div>
+      </section>
+
+      <!-- reused the image+text blocks from the homepage so it feels familiar -->
+      <section class="feature-blocks" aria-label="What drives us">
+        <article class="feature feature--image-left">
+          <img
+            class="feature-media"
+            src="assets/play-with-friends.png"
+            alt="Two colleagues collaborating at a computer in an office"
+            width="800"
+            height="560"
+          />
+          <div class="feature-content">
+            <h2>Built for teams that like to think</h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi leo
+              risus, porta ac consectetur ac, vestibulum at eros. Etiam porta
+              sem malesuada magna mollis euismod. Nulla vitae elit libero, a
+              pharetra augue.
+            </p>
+            <!-- button is just visual for now, no link yet -->
+            <button type="button" class="btn btn-primary">Book on-site today</button>
+          </div>
+        </article>
+
+        <article class="feature feature--image-right">
+          <div class="feature-content">
+            <h2>Online or on-site — same heartbeat</h2>
+            <p>
+              Vestibulum id ligula porta felis euismod semper. Cum sociis
+              natoque penatibus et magnis dis parturient montes, nascetur
+              ridiculus mus. Donec sed odio dui. Fusce dapibus, tellus ac cursus
+              commodo, tortor mauris condimentum nibh.
+            </p>
+            <a class="btn btn-primary" href="all-challenges.html">See all challenges</a>
+          </div>
+          <img
+            class="feature-media"
+            src="assets/play-online.png"
+            alt="Person working at a computer with code on the screen"
+            width="800"
+            height="560"
+          />
+        </article>
+      </section>
+
+      <!-- three value cards, placeholders -->
+      <section class="about-values" aria-labelledby="about-values-heading">
+        <div class="container">
+          <h2 id="about-values-heading">What we stand for</h2>
+          <p class="about-values-lead">
+            Placeholder principles for now — replace with the real story when
+            the client is ready.
+          </p>
+
+          <ul class="about-values-grid">
+            <li class="about-value">
+              <h3>Curiosity first</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+                nec odio. Praesent libero. Sed cursus ante dapibus diam.
+              </p>
+            </li>
+            <li class="about-value">
+              <h3>Teamwork under pressure</h3>
+              <p>
+                Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis
+                sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue
+                semper porta.
+              </p>
+            </li>
+            <li class="about-value">
+              <h3>Fair but fierce puzzles</h3>
+              <p>
+                Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent
+                taciti sociosqu ad litora torquent per conubia nostra.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- fake team for the proposal, swap photos/names later -->
+      <section class="about-team" aria-labelledby="about-team-heading">
+        <div class="container">
+          <h2 id="about-team-heading">The people behind the rooms</h2>
+          <p class="about-team-lead">
+            Temporary portraits and roles — swap in real names and photos later.
+          </p>
+
+          <ul class="about-team-grid">
+            <li class="about-person">
+              <img
+                class="about-person-photo"
+                src="assets/John-Doe.jpg"
+                alt="Placeholder portrait"
+                width="120"
+                height="120"
+              />
+              <h3>Alex Rivera</h3>
+              <p class="about-person-role">Creative lead</p>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
+                pede justo, fringilla vel, aliquet nec.
+              </p>
+            </li>
+            <li class="about-person">
+              <img
+                class="about-person-photo"
+                src="assets/Jane-Doe.jpg"
+                alt="Placeholder portrait"
+                width="120"
+                height="120"
+              />
+              <h3>Sam Okonkwo</h3>
+              <p class="about-person-role">Puzzle designer</p>
+              <p>
+                Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor
+                eu, consequat vitae, eleifend ac.
+              </p>
+            </li>
+            <li class="about-person">
+              <img
+                class="about-person-photo"
+                src="assets/John-Doe.jpg"
+                alt="Placeholder portrait"
+                width="120"
+                height="120"
+              />
+              <h3>Jordan Lee</h3>
+              <p class="about-person-role">Host &amp; ops</p>
+              <p>
+                Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel
+                augue. Curabitur ullamcorper ultricies nisi.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- navy strip at the bottom with a couple of links out -->
+      <section class="about-cta story" aria-labelledby="about-cta-heading">
+        <div class="container story-inner">
+          <h2 id="about-cta-heading">Ready for the next clue?</h2>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Browse the
+            rooms, pick a challenge, and see how far your team can get before
+            the clock runs out.
+          </p>
+          <div class="about-cta-actions cta-pair">
+            <a class="btn btn-primary cta-online" href="all-challenges.html">See all challenges</a>
+            <a class="btn btn-outline cta-onsite" href="contact.html">Contact us</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Hacker Escape Rooms home">
+            <img class="logo" src="assets/logo.png" alt="" width="72" height="40" />
+            <span class="brand-name">Hacker Escape Rooms</span>
+          </a>
+          <p>
+            Tech-themed escape rooms you can play online or on-site. Puzzles,
+            teamwork, and just enough panic to make the win feel earned.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Sitemap">
+          <h2>Site map</h2>
+          <ul>
+            <li><a href="about.html">The Story</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#legal">Legal</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav" aria-label="Play options">
+          <h2 class="visually-hidden">Play options</h2>
+          <ul>
+            <li><a href="index.html#play-online">Play online</a></li>
+            <li><a href="index.html#play-onsite">Play on-site</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav" aria-label="Social media" id="legal">
+          <h2>Follow us on</h2>
+          <ul>
+            <li><a href="#" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="#" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#" rel="noopener noreferrer">Twitter</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

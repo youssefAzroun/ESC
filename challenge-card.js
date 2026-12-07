@@ -9,6 +9,13 @@ const houseIcon =
 function shortenText(text, maxLength = 50) {
   if (!text) return "";
   if (text.length <= maxLength) return text;
+
+  const slice = text.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(" ");
+  if (lastSpace > 0) {
+    return slice.slice(0, lastSpace) + "...";
+  }
+  return slice + "...";
 }
 
 // rating stars (supports half values like 3.5)
@@ -80,7 +87,7 @@ function createChallengeCard(challenge) {
 
   const description = document.createElement("p");
   description.className = "challenge-description";
-  description.textContent = challenge.description;
+  description.textContent = shortenText(challenge.description, 50);
 
   const bookButton = document.createElement("a");
   bookButton.className = "btn btn-primary btn-small";

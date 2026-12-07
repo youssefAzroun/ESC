@@ -5,6 +5,12 @@ const laptopIcon =
 const houseIcon =
   '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>';
 
+// shorten text and add ellipsis if description is too long  
+function shortenText(text, maxLength = 50) {
+  if (!text) return "";
+  if (text.length <= maxLength) return text;
+}
+
 // rating stars (supports half values like 3.5)
 function createStars(rating) {
   const stars = document.createElement("span");

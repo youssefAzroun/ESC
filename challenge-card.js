@@ -5,6 +5,19 @@ const laptopIcon =
 const houseIcon =
   '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>';
 
+// shorten text and add ellipsis if description is too long  
+function shortenText(text, maxLength = 50) {
+  if (!text) return "";
+  if (text.length <= maxLength) return text;
+
+  const slice = text.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(" ");
+  if (lastSpace > 0) {
+    return slice.slice(0, lastSpace) + "...";
+  }
+  return slice + "...";
+}
+
 // rating stars (supports half values like 3.5)
 function createStars(rating) {
   const stars = document.createElement("span");
@@ -74,7 +87,7 @@ function createChallengeCard(challenge) {
 
   const description = document.createElement("p");
   description.className = "challenge-description";
-  description.textContent = challenge.description;
+  description.textContent = shortenText(challenge.description, 50);
 
   const bookButton = document.createElement("a");
   bookButton.className = "btn btn-primary btn-small";

@@ -107,7 +107,7 @@ function openBookingPopup(challenge) {
     participantsField.className = "contact-field";
     participantsField.innerHTML =
         '<label for="booking-participants">How many participants?</label>' +
-        '<select id="booking-participants" name="participants" required></select>';
+        '<input type="number" id="booking-participants" name="participants" required />';
 
     const submitButton = document.createElement("button");
     submitButton.className = "btn btn-primary";
@@ -372,10 +372,8 @@ availableTimes.forEach(function (timeSlot) {
 });
 }
 
-function populateParticipantsSelect(minParticipants, maxParticipants, selectEl = document.getElementById("booking-participants")) {
-    if (!selectEl) return;
-
-    selectEl.innerHTML = "";
+function populateParticipantsSelect(minParticipants, maxParticipants, inputEl = document.getElementById("booking-participants")) {
+    if (!inputEl) return;
 
     const min = Number(minParticipants);
     const max = Number(maxParticipants);
@@ -384,10 +382,8 @@ function populateParticipantsSelect(minParticipants, maxParticipants, selectEl =
         return
     }
 
-    for (let count = min; count <= max; count++) {
-        const option = document.createElement("option");
-        option.value = String(count);
-        option.textContent = count + (count === 1 ? " participant" : " participants");
-        selectEl.appendChild(option);
+    inputEl.min = min;
+    inputEl.max = max;
+    inputEl.value = min;
   }
-}
+

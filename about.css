@@ -1,0 +1,233 @@
+/* styles just for the about page */
+
+.about-main {
+  background: var(--color-white);
+}
+
+/* hero image sits behind the title */
+.about-hero {
+  position: relative;
+  background: var(--color-navy);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.about-hero-media {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 42vw, 420px);
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.45; /* dimmed so the text is readable */
+}
+
+.about-hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.about-eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+}
+
+.about-hero h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.about-lead {
+  margin: 0 auto;
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--color-gray);
+}
+
+/* the "how it started" text block */
+.about-intro {
+  padding: 3.5rem 0;
+  background: var(--color-white);
+}
+
+.about-intro-inner {
+  max-width: 720px;
+  text-align: center;
+}
+
+.about-intro h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.about-intro p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+.about-intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* light grey band with the three value boxes */
+.about-values {
+  padding: 4rem 0;
+  background: #f4f7f8;
+}
+
+.about-values h2,
+.about-team h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-navy);
+}
+
+.about-values-lead,
+.about-team-lead {
+  margin: 0 auto 2.5rem;
+  max-width: 34rem;
+  text-align: center;
+  color: #555;
+  line-height: 1.6;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.about-value {
+  padding: 1.75rem 1.5rem;
+  background: var(--color-white);
+  border-top: 3px solid var(--color-red);
+}
+
+.about-value h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.about-value p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* team row under the values */
+.about-team {
+  padding: 4rem 0;
+  background: var(--color-white);
+}
+
+.about-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.about-person {
+  text-align: center;
+}
+
+.about-person-photo {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-steel);
+}
+
+.about-person h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.about-person-role {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-steel);
+}
+
+.about-person p:last-child {
+  margin: 0 auto;
+  max-width: 16rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #444;
+}
+
+/* borrows the dark .story look from style.css */
+.about-cta .story-inner {
+  max-width: 640px;
+}
+
+.about-cta h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+}
+
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.about-cta-actions .btn {
+  min-width: 180px;
+}
+
+/* stack the cards on tablet/phone */
+@media (max-width: 960px) {
+  .about-values-grid,
+  .about-team-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-intro,
+  .about-values,
+  .about-team {
+    padding: 2.75rem 0;
+  }
+
+  .about-hero-content {
+    padding-inline: 1rem;
+  }
+
+  .about-lead {
+    font-size: 0.975rem;
+  }
+}

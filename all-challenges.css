@@ -312,6 +312,43 @@ body:has(.all-challenges-main) {
   outline: none;
 }
 
+/* sort dropdown under the filters */
+.challenge-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem 0.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.challenge-sort label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.challenge-sort-select {
+  box-sizing: border-box;
+  min-width: 14rem;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #94a3b8;
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--color-navy);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.challenge-sort-select:focus {
+  border-color: var(--ac-accent);
+  box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.12);
+  outline: none;
+}
+
 /* status text */
 
 .status {
@@ -561,6 +598,17 @@ body:has(.all-challenges-main) .booking-popup .btn-primary:focus-visible {
   .filter-container.is-open {
     padding: 1.1rem 1rem 1.25rem;
     max-height: 1100px;
+  }
+
+  .challenge-sort {
+    justify-content: stretch;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .challenge-sort-select {
+    width: 100%;
+    min-width: 0;
   }
 
   .all-challenges-main .challenge-body .btn {

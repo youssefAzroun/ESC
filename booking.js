@@ -80,7 +80,8 @@ function openBookingPopup(challenge) {
         '</div>' +
         '<div data-booking-step="2" class="booking-step" hidden>' +
           '<h2 class="booking-step-title"></h2>' +
-          '<form class="booking-form booking-form-step2" novalidate></form>' +
+          '<form class="booking-form booking-form-step2" novalidate>' +
+         '<p class="booking-error" role="alert" hidden></p> </form>' + 
         '</div>' +
         '<div data-booking-step="3" class="booking-step booking-step-thanks" hidden>' +
           '<div class="booking-thanks-icon" aria-hidden="true">' +
@@ -209,11 +210,17 @@ function openBookingPopup(challenge) {
             setBookingStep(3);
         } catch (error) {
             console.error(error);
-            alert("Booking failed. Please try again.");
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Submit booking";
-        }
+            
+            const errorElement = step2Form.querySelector(".booking-error");
+
+            errorElement.textContent = 
+            error.message || "Booking failed. Please try again.";
+
+            errorElement.hidden = false;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit booking";
+            }
     });
 
     const closeButton = bookingPopup.querySelector(".booking-popup-close");

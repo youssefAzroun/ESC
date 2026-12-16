@@ -1,0 +1,30 @@
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+button:active,
+.btn:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+    transform: translateY(0);
+}
+
+a {
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}

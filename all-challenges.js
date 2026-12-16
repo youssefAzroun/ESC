@@ -79,10 +79,13 @@ function applyAllFilters() {
 (async function () {
   const statusEl = document.getElementById("all-challenges-status");
 
-  function showError(message) {
-    statusEl.textContent = message;
-    statusEl.classList.add("status--error");
-  }
+ function showError(message) {
+   if (!statusEl) return;
+   statusEl.textContent = message;
+   statusEl.classList.remove("status--empty");
+   statusEl.classList.add("status--error");
+ }
+
 
   try {
     const data = await getChallenges();

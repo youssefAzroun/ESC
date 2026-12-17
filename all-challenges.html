@@ -13,6 +13,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="all-challenges.css" />
+    <link rel="stylesheet" href="loader.css" />
   </head>
   <body>
     <!-- top bar: logo + nav -->
@@ -106,8 +107,9 @@
           </div>
         </section>
 
+        <!-- all-challenges.js replaces this text (and the spinner) when the api answers -->
         <p id="all-challenges-status" class="status" aria-live="polite">
-          Loading challenges…
+          <span class="loader-spinner" aria-hidden="true"></span>Loading challenges…
         </p>
         <ul id="all-challenges-list" class="challenge-grid"></ul>
       </div>

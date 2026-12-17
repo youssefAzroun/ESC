@@ -12,6 +12,18 @@
   animation: loader-spin 0.8s linear infinite;
 }
 
+/* the start page version, a bit more room around it */
+.loader {
+  padding: 3rem 0;
+  text-align: center;
+  color: #64748b;
+}
+
+/* .challenge-grid sets display, so hidden needs help to work on it */
+.challenge-grid[hidden] {
+  display: none;
+}
+
 @keyframes loader-spin {
   to {
     transform: rotate(360deg);

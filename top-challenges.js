@@ -4,7 +4,15 @@
     const gridEl = document.querySelector(".challenge-grid");
     if (!gridEl) return;
 
-    
+    // 26: show a spinner instead of the static cards while the api loads
+    const loaderEl = document.createElement("p");
+    loaderEl.className = "loader";
+    loaderEl.setAttribute("role", "status");
+    loaderEl.innerHTML =
+        '<span class="loader-spinner" aria-hidden="true"></span>Loading challenges…';
+    gridEl.before(loaderEl);
+    gridEl.hidden = true;
+
     try {
         const data = await getChallenges();
         const list = Array.isArray(data.challenges) ? data.challenges : [];
@@ -20,5 +28,9 @@
         });
     } catch (error) {
         console.error("Failed to load top three challenges", error);
+    } finally {
+        // if the api failed the static cards are shown again
+        loaderEl.remove();
+        gridEl.hidden = false;
     }
 })();

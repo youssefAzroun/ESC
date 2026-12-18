@@ -588,6 +588,16 @@ a:focus-visible,
   animation: booking-backdrop-in 0.28s ease both;
 }
 
+.booking-error {
+  color: #a40000;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.booking-error:empty {
+  display: none;
+}
+
 @keyframes booking-backdrop-in {
   from {
     opacity: 0;

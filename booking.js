@@ -79,7 +79,8 @@ function openBookingPopup(challenge) {
         '</div>' +
         '<div data-booking-step="2" class="booking-step" hidden>' +
           '<h2 class="booking-step-title"></h2>' +
-          '<form class="booking-form booking-form-step2" novalidate></form>' +
+          '<form class="booking-form booking-form-step2" novalidate>' +
+         '<p class="booking-error" role="alert" hidden></p> </form>' + 
         '</div>' +
         '<div data-booking-step="3" class="booking-step booking-step-thanks" hidden>' +
           '<div class="booking-thanks-icon" aria-hidden="true">' +
@@ -106,7 +107,7 @@ function openBookingPopup(challenge) {
     participantsField.className = "contact-field";
     participantsField.innerHTML =
         '<label for="booking-participants">How many participants?</label>' +
-        '<select id="booking-participants" name="participants" required></select>';
+        '<input type="number" id="booking-participants" name="participants" required />';
 
     const submitButton = document.createElement("button");
     submitButton.className = "btn btn-primary";
@@ -207,11 +208,14 @@ function openBookingPopup(challenge) {
             setBookingStep(3);
         } catch (error) {
             console.error(error);
+
             showBookingSubmitError(step2Form, "Booking failed. Please try again.");
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = "Submit booking";
         }
+
+           
     });
 
     const closeButton = bookingPopup.querySelector(".booking-popup-close");
@@ -436,10 +440,8 @@ availableTimes.forEach(function (timeSlot) {
 });
 }
 
-function populateParticipantsSelect(minParticipants, maxParticipants, selectEl = document.getElementById("booking-participants")) {
-    if (!selectEl) return;
-
-    selectEl.innerHTML = "";
+function populateParticipantsSelect(minParticipants, maxParticipants, inputEl = document.getElementById("booking-participants")) {
+    if (!inputEl) return;
 
     const min = Number(minParticipants);
     const max = Number(maxParticipants);
@@ -448,16 +450,9 @@ function populateParticipantsSelect(minParticipants, maxParticipants, selectEl =
         return
     }
 
-    // same idea as the time select – force a real choice
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "Choose number of participants";
-    selectEl.appendChild(placeholder);
 
-    for (let count = min; count <= max; count++) {
-        const option = document.createElement("option");
-        option.value = String(count);
-        option.textContent = count + (count === 1 ? " participant" : " participants");
-        selectEl.appendChild(option);
+    inputEl.min = min;
+    inputEl.max = max;
+    inputEl.value = min;
   }
-}
+

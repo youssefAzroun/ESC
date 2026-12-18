@@ -1,4 +1,5 @@
-// 3.3: Booking step 2, name + e-mail + phone with validation
+// 3.3: Booking step 2 – name, e-mail and phone
+// checks the fields before you can move on
 
 function createContactFields() {
     const fields = document.createDocumentFragment();
@@ -29,7 +30,7 @@ function createField(id, name, labelText, type, autocomplete) {
     return wrapper;
 }
 
-// returns true if all fields are ok, otherwise shows the errors
+// true if name/email/phone look fine, otherwise put errors under them
 function validateContactDetails(form) {
     const nameInput = form.elements.name;
     const emailInput = form.elements.email;
@@ -59,8 +60,10 @@ function validateContactDetails(form) {
     return nameOk && emailOk && phoneOk;
 }
 
-// error text right under the input, empty message removes it
+// puts a small red message under the field (empty string = hide it)
 function showFieldError(input, message) {
+    if (!input) return;
+
     let error = input.nextElementSibling;
 
     if (!error || !error.classList.contains("field-error")) {
@@ -72,13 +75,25 @@ function showFieldError(input, message) {
     }
 
     error.textContent = message;
+    error.hidden = !message;
     input.setAttribute("aria-invalid", message ? "true" : "false");
 }
 
-// remove the error when the user starts typing again
-document.addEventListener("input", function (event) {
+// wipe every field error on a form (used when reopening the popup)
+function clearFieldErrors(form) {
+    if (!form) return;
+    form.querySelectorAll("input, select, textarea").forEach(function (field) {
+        showFieldError(field, "");
+    });
+}
+
+function clearInvalidFieldError(event) {
     const input = event.target;
     if (input.getAttribute && input.getAttribute("aria-invalid") === "true") {
         showFieldError(input, "");
     }
-});
+}
+
+// drop the red text as soon as they type or change the value
+document.addEventListener("input", clearInvalidFieldError);
+document.addEventListener("change", clearInvalidFieldError);

@@ -115,6 +115,18 @@
           </div>
         </section>
 
+
+        <!-- sort after filtering, by name or rating -->
+        <div class="challenge-sort">
+          <label for="challenge-sort">Sort rooms</label>
+          <select id="challenge-sort" class="challenge-sort-select">
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="rating-desc">Rating (high to low)</option>
+            <option value="rating-asc">Rating (low to high)</option>
+          </select>
+        </div>
+
         <!-- all-challenges.js replaces this text (and the spinner) when the api answers -->
         <p id="all-challenges-status" class="status" aria-live="polite">
           <span class="loader-spinner" aria-hidden="true"></span>Loading challenges…

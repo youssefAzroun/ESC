@@ -1,12 +1,12 @@
-/* colors from the brand guide */
+/* colors from the brand guide (navy + text both use #021928) */
 :root {
   --color-red: #e3170a;
-  --color-navy: #011827;
+  --color-navy: #021928;
   --color-gray: #b6bdb5;
   --color-steel: #36769d;
   --color-sky: #8acfe5;
   --color-white: #ffffff;
-  --color-text: #011827;
+  --color-text: #021928;
   --font-family: "Roboto", sans-serif;
   --container-width: 1100px;
   --header-height: 72px;
@@ -712,7 +712,9 @@ a:focus-visible,
   outline: none;
 }
 
-.contact-field input[aria-invalid="true"] {
+/* red border when validation fails (inputs + the selects) */
+.contact-field input[aria-invalid="true"],
+.contact-field select[aria-invalid="true"] {
   border-color: #a40000;
 }
 

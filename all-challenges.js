@@ -1,4 +1,4 @@
-// all challenges page – list + filters
+// all challenges page – list, filters and sort
 
 function displayChallenges(items) {
   const statusEl = document.getElementById("all-challenges-status");
@@ -57,7 +57,7 @@ function matchesRatingFilter(challenge) {
   return rating >= minRating && rating <= maxRating;
 }
 
-// run type, rating, tags and search together
+// run type, rating, tags and search together, then sort whatever is left
 function applyAllFilters() {
   if (!Array.isArray(challenges)) return;
 
@@ -73,7 +73,44 @@ function applyAllFilters() {
     );
   });
 
-  displayChallenges(filtered);
+  displayChallenges(sortChallenges(filtered));
+}
+
+// strip "(online)" / "(on-site)" so A–Z sorting looks cleaner
+function getChallengeTitle(challenge) {
+  return (challenge.title || "").replace(/\s*\((online|on-site)\)\s*$/i, "").trim();
+}
+
+// sort by name or rating depending on the dropdown
+function sortChallenges(items) {
+  const sortSelect = document.getElementById("challenge-sort");
+  const sortBy = sortSelect ? sortSelect.value : "name-asc";
+  const sorted = items.slice();
+
+  sorted.sort(function (a, b) {
+    if (sortBy === "rating-desc" || sortBy === "rating-asc") {
+      const ratingA = Number(a.rating) || 0;
+      const ratingB = Number(b.rating) || 0;
+      if (ratingA !== ratingB) {
+        return sortBy === "rating-desc" ? ratingB - ratingA : ratingA - ratingB;
+      }
+      // same rating → fall through and sort by name
+    }
+
+    const nameCompare = getChallengeTitle(a).localeCompare(
+      getChallengeTitle(b),
+      undefined,
+      { sensitivity: "base" }
+    );
+
+    if (sortBy === "name-desc") {
+      return nameCompare * -1;
+    }
+
+    return nameCompare;
+  });
+
+  return sorted;
 }
 
 (async function () {
@@ -107,6 +144,12 @@ function applyAllFilters() {
     const searchInput = document.getElementById("challenge-search");
     if (searchInput) {
       searchInput.addEventListener("input", applyAllFilters);
+    }
+
+    // changing sort just re-runs the same pipeline
+    const sortSelect = document.getElementById("challenge-sort");
+    if (sortSelect) {
+      sortSelect.addEventListener("change", applyAllFilters);
     }
 
     // tag buttons also trigger the full filter

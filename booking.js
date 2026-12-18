@@ -72,9 +72,8 @@ function openBookingPopup(challenge) {
           '<form class="booking-form booking-form-step1" novalidate>' +
             '<div class="contact-field">' +
               '<label for="booking-date">What date would you like to come?</label>' +
-              '<input id="booking-date" name="date" type="date" required aria-describedby="booking-date-error" />' +
+              '<input id="booking-date" name="date" type="date" required />' +
             '</div>' +
-            '<p class="field-error" id="booking-date-error" hidden></p>' +
             '<button class="btn btn-primary" type="submit">Search available times</button>' +
           '</form>' +
         '</div>' +
@@ -177,19 +176,18 @@ function openBookingPopup(challenge) {
         }
     });
 
-    // step 2 submit → post booking, then thank you
+    // step 2: check everything, then send the booking
     step2Form.addEventListener("submit", async function (event) {
         event.preventDefault();
-        if (!validateContactDetails(step2Form)) {
+        showBookingSubmitError(step2Form, "");
+
+        // don't talk to the API if something is still empty / wrong
+        if (!validateBookingStep2(step2Form)) {
             return;
         }
 
         const timeSelect = step2Form.querySelector("#booking-time");
         const participantsSelect = step2Form.querySelector("#booking-participants");
-
-        if (!timeSelect.value) {
-            return;
-        }
 
         const payload = {
             challenge: currentBooking.id,
@@ -210,17 +208,14 @@ function openBookingPopup(challenge) {
             setBookingStep(3);
         } catch (error) {
             console.error(error);
-            
-            const errorElement = step2Form.querySelector(".booking-error");
 
-            errorElement.textContent = 
-            error.message || "Booking failed. Please try again.";
+            showBookingSubmitError(step2Form, "Booking failed. Please try again.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit booking";
+        }
 
-            errorElement.hidden = false;
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Submit booking";
-            }
+           
     });
 
     const closeButton = bookingPopup.querySelector(".booking-popup-close");
@@ -239,11 +234,20 @@ function openBookingPopup(challenge) {
     const dateInput = bookingPopup.querySelector("#booking-date");
     if (dateInput) {
         dateInput.value = "";
+        // calendar should only allow today → one year ahead (same as the API)
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const latest = new Date(today);
+        latest.setFullYear(latest.getFullYear() + 1);
+        dateInput.min = formatDateInput(today);
+        dateInput.max = formatDateInput(latest);
     }
     clearDateError();
     const step2FormReset = bookingPopup.querySelector(".booking-form-step2");
     if (step2FormReset) {
         step2FormReset.reset();
+        clearFieldErrors(step2FormReset);
+        showBookingSubmitError(step2FormReset, "");
     }
 
     updateBookingTitles();
@@ -264,21 +268,72 @@ function updateBookingTitles() {
     });
 }
 
+// reuse the same field-error style as name/email/phone
 function showDateError(message) {
     if (!bookingPopup) return;
     const dateInput = bookingPopup.querySelector("#booking-date");
-    const dateError = bookingPopup.querySelector("#booking-date-error");
-    if (!dateError) return;
+    if (!dateInput) return;
+    showFieldError(dateInput, message);
+}
 
-    dateError.hidden = !message;
-    dateError.textContent = message || "";
-    if (dateInput) {
-        dateInput.setAttribute("aria-invalid", message ? "true" : "false");
+// contact details + time + participants all have to be filled in
+function validateBookingStep2(form) {
+    const contactOk = validateContactDetails(form);
+    const timeSelect = form.querySelector("#booking-time");
+    const participantsSelect = form.querySelector("#booking-participants");
+    const timeOk = Boolean(timeSelect && timeSelect.value);
+    const participantsOk = Boolean(participantsSelect && participantsSelect.value);
+
+    showFieldError(timeSelect, timeOk ? "" : "Please choose a time.");
+    showFieldError(
+        participantsSelect,
+        participantsOk ? "" : "Please choose how many participants."
+    );
+
+    if (!contactOk) {
+        return false;
     }
+
+    if (!timeOk) {
+        timeSelect.focus();
+        return false;
+    }
+
+    if (!participantsOk) {
+        participantsSelect.focus();
+        return false;
+    }
+
+    return true;
+}
+
+// if the API says no, show it in the form instead of an alert()
+function showBookingSubmitError(form, message) {
+    if (!form) return;
+
+    let error = form.querySelector(".booking-submit-error");
+    if (!error) {
+        error = document.createElement("p");
+        error.className = "field-error booking-submit-error";
+        error.setAttribute("role", "alert");
+        const submitBtn = form.querySelector('button[type="submit"]');
+        form.insertBefore(error, submitBtn);
+    }
+
+    error.textContent = message || "";
+    error.hidden = !message;
 }
 
 function clearDateError() {
     showDateError("");
+}
+
+// turn a Date into yyyy-mm-dd for <input type="date">
+function formatDateInput(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
 }
 
 // API only accepts dates from today through the next year
@@ -371,6 +426,12 @@ if (!Array.isArray(availableTimes) || availableTimes.length === 0) {
 
 selectEl.disabled = false;
 
+// empty first option so they actually have to pick a time
+const placeholder = document.createElement("option");
+placeholder.value = "";
+placeholder.textContent = "Choose a time";
+selectEl.appendChild(placeholder);
+
 availableTimes.forEach(function (timeSlot) {
     const option = document.createElement("option");
     option.value = timeSlot;
@@ -388,6 +449,7 @@ function populateParticipantsSelect(minParticipants, maxParticipants, inputEl = 
     if (Number.isNaN(min) || Number.isNaN(max) || min > max) { 
         return
     }
+
 
     inputEl.min = min;
     inputEl.max = max;
